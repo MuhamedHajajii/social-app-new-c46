@@ -66,11 +66,7 @@ export const routes: Routes = [
     title: 'Fresh Cart - Home',
   },
   {
-    path: 'not-found',
-    component: NotfoundPage,
-  },
-  {
     path: '**',
-    redirectTo: 'not-found',
+    component: NotfoundPage,
   },
 ];
