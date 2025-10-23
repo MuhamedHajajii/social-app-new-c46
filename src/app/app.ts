@@ -1,12 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+// class >> Component
+
+/**
+ * decorator
+ * decorator factory
+ *
+ * class
+ * parameters
+ * properties
+ * methods
+ */
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FormsModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('app01');
+  userInput: string = '';
+  calcLength: number = 0;
+  userTyping($event: KeyboardEvent): void {
+    this.calcLength = this.userInput.length / 200;
+    this.userInput = ($event.target as HTMLInputElement).value;
+  }
 }

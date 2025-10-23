@@ -1,0 +1,5 @@
+<!-- header -->
+<app-pages-header [title]="'contact'" [cssClasses]="'header-bg-contact'" />
+<input (input)="changedSaved = false" class="form-control" type="text" />
+{{ changedSaved }}
+<button (click)="saveChange()" class="btn btn-primary my-5">Submit</button>

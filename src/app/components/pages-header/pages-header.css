@@ -1,0 +1,16 @@
+header {
+  background-position: top;
+  background-size: contain;
+
+  min-height: 30vh;
+  position: relative;
+  z-index: 1;
+}
+
+header::before {
+  content: '';
+  background-color: rgba(0, 0, 0, 0.8);
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}

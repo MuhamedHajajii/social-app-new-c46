@@ -1,0 +1,19 @@
+<p>mobile works!</p>
+<ul>
+  <li>
+    <a class="text-white" routerLink="iphone" routerLinkActive="bg-danger">iphone</a>
+  </li>
+  <li>
+    <a class="text-white" routerLink="android" routerLinkActive="bg-danger">android</a>
+  </li>
+  <li>
+    <a
+      class="text-white"
+      routerLink="../../"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLinkActive="bg-danger"
+      >back to tablet</a
+    >
+  </li>
+</ul>
+<router-outlet />

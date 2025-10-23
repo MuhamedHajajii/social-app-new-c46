@@ -1,0 +1,62 @@
+<section>
+  <!-- header -->
+  <app-pages-header [title]="'Home'" [cssClasses]="'header-bg-home'" />
+  <div class="container">
+    <app-child (route)="displayData($event)" [child]="parentData" />
+    <!-- <app-child /> -->
+
+    <div class="row row-cols-4 g-3 my-5">
+      @for (product of allProducts.data; track $index) {
+      <div>
+        <div class="card h-100">
+          <img
+            height="350px"
+            class="object-fit-contain card-img-top"
+            [src]="product.imageCover"
+            alt=""
+          />
+          <div class="card-body">
+            <h2 class="fs-5">{{ product.title }}</h2>
+            <h3 class="fs-5">{{ product.description }}</h3>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    <h1 class="text-bg-dark p-5">❤️💙❤️💙 Recommended Products ❤️💙❤️💙</h1>
+
+    <!-- 
+    defer => 
+
+
+    on [ idle, viewport , interaction, timer, hover, immediate ]
+
+    when [ true , false ]
+
+
+    placeHolder, loading, error
+    -->
+
+    @defer {
+    <div class="row row-cols-4 g-3 my-5">
+      @for (product of allProducts.data; track $index) {
+      <div>
+        <div class="card h-100">
+          <img
+            height="350px"
+            class="object-fit-contain card-img-top"
+            [src]="product.imageCover"
+            alt=""
+          />
+          <div class="card-body">
+            <h2 class="fs-5">{{ product.title }}</h2>
+            <h3 class="fs-5">{{ product.description }}</h3>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</section>
